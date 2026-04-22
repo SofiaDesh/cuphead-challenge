@@ -90,7 +90,6 @@ const spinBtn = document.getElementById('spinBtn');
 const proveBtn = document.getElementById('proveBtn');
 const messageArea = document.getElementById('messageArea');
 const challengeToggle = document.getElementById('challengeToggle');
-const challengeBox = document.getElementById('challengeBox');
 
 // Кружки
 const bossCircle = document.getElementById('bossCircle');
@@ -105,22 +104,16 @@ const superCircle = document.getElementById('superCircle');
 const bgMusic = document.getElementById('bgMusic');
 const resultMusic = document.getElementById('resultMusic');
 
-// Состояние музыки (включена по умолчанию)
 let isMusicMuted = false;
 
 if (bgMusic) {
     bgMusic.volume = 0.25;
     bgMusic.loop = true;
-    
-    // Пытаемся запустить фоновую музыку при загрузке
-    bgMusic.play().catch(e => {
-        console.log("Автовоспроизведение заблокировано. Нажми на значок музыки.");
-    });
+    bgMusic.play().catch(e => console.log("Автовоспроизведение заблокировано"));
 }
 
 if (resultMusic) resultMusic.volume = 0.6;
 
-// Функция проигрывания звука результата (всегда играет, независимо от настроек фона)
 function playResultSound() {
     if (resultMusic) {
         resultMusic.currentTime = 0;
@@ -134,14 +127,11 @@ const musicIcon = document.getElementById('musicIcon');
 
 function toggleBackgroundMusic() {
     if (!bgMusic) return;
-    
     if (isMusicMuted) {
-        // Включаем музыку
         bgMusic.play().catch(e => console.log("Не удалось включить музыку"));
         isMusicMuted = false;
         if (musicIcon) musicIcon.textContent = '🔊';
     } else {
-        // Выключаем музыку
         bgMusic.pause();
         isMusicMuted = true;
         if (musicIcon) musicIcon.textContent = '🔇';
@@ -160,7 +150,6 @@ let currentBuild = {
 };
 
 let isSpinning = false;
-let spinTimeouts = [];
 let spinIntervals = [];
 
 function randomItem(arr) {
@@ -241,30 +230,40 @@ async function generateRandomBuildWithSpin() {
     proveBtn.disabled = true;
     messageArea.innerHTML = "Крутим...";
     
+    // Запускаем мерцание для всех кружков
     [bossCircle, weapon1Circle, weapon2Circle, charmCircle, superCircle].forEach(el => {
         if (el) el.classList.add('spinning');
     });
     
-    let bossInterval = setInterval(() => { bossImg.src = randomItem(bossesList); }, 60);
+    // Запускаем быструю смену картинок (все одновременно)
+    let bossInterval = setInterval(() => { 
+        bossImg.src = randomItem(bossesList); 
+    }, 90);
+    
     let w1Interval = setInterval(() => { 
         let randomW = getWeaponOrEmpty();
         setWeaponImage(weapon1Img, weapon1Circle, randomW);
-    }, 60);
+    }, 90);
+    
     let w2Interval = setInterval(() => { 
         let randomW = getWeaponOrEmpty();
         setWeaponImage(weapon2Img, weapon2Circle, randomW);
-    }, 60);
-    let charmInterval = setInterval(() => { charmImg.src = randomItem(charmsList); }, 60);
+    }, 90);
+    
+    let charmInterval = setInterval(() => { 
+        charmImg.src = randomItem(charmsList); 
+    }, 90);
+    
     let superInterval = setInterval(() => { 
         let randomS = getSuperOrEmpty();
         setSuperImage(superImg, superCircle, randomS);
-    }, 60);
+    }, 90);
     
     spinIntervals = [bossInterval, w1Interval, w2Interval, charmInterval, superInterval];
     
     let finalBoss, finalW1, finalW2, finalCharm, finalSuper;
     
-    // БОСС (800ms) + звук
+    // БОСС через 800ms
     await new Promise(resolve => setTimeout(() => {
         clearInterval(bossInterval);
         finalBoss = randomItem(bossesList);
@@ -274,7 +273,7 @@ async function generateRandomBuildWithSpin() {
         resolve();
     }, 7000));
     
-    // ОРУЖИЕ 1 (1100ms) + звук
+    // ОРУЖИЕ 1 через 1100ms
     await new Promise(resolve => setTimeout(() => {
         clearInterval(w1Interval);
         finalW1 = getWeaponOrEmpty();
@@ -284,7 +283,7 @@ async function generateRandomBuildWithSpin() {
         resolve();
     }, 1100));
     
-    // ОРУЖИЕ 2 (1400ms) + звук
+    // ОРУЖИЕ 2 через 1400ms
     await new Promise(resolve => setTimeout(() => {
         clearInterval(w2Interval);
         finalW2 = randomWeaponDifferentFrom(finalW1);
@@ -294,7 +293,7 @@ async function generateRandomBuildWithSpin() {
         resolve();
     }, 1400));
     
-    // УСИЛЕНИЕ (1700ms) + звук
+    // УСИЛЕНИЕ через 1700ms
     await new Promise(resolve => setTimeout(() => {
         clearInterval(charmInterval);
         finalCharm = randomItem(charmsList);
@@ -302,9 +301,9 @@ async function generateRandomBuildWithSpin() {
         charmCircle.classList.remove('spinning');
         playResultSound();
         resolve();
-    }, 1200));
+    }, 1300));
     
-    // ЭФФЕКТ (2000ms) + звук
+    // ЭФФЕКТ через 2000ms
     await new Promise(resolve => setTimeout(() => {
         clearInterval(superInterval);
         finalSuper = getSuperOrEmpty();
@@ -392,7 +391,7 @@ function saveProof() {
     wins.push(winRecord);
     localStorage.setItem("cupheadWins", JSON.stringify(wins));
     
-    messageArea.innerHTML = `✅ Победа засчитана!<br>🧾 У тебя ${wins.length} доказанных челленджей.`;
+    messageArea.innerHTML = `✅ Победа засчитана!<br>У тебя ${wins.length} доказанных челленджей.`;
 }
 
 spinBtn.addEventListener('click', generateRandomBuildWithSpin);

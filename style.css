@@ -34,6 +34,39 @@ body {
     filter: drop-shadow(6px 8px 0 rgba(0,0,0,0.3));
 }
 
+/* Кнопка управления музыкой */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.music-toggle-btn {
+    background: #3a2010;
+    border: 2px solid #ffcc66;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.music-toggle-btn:hover {
+    transform: scale(1.05);
+    background: #5a3a20;
+    border-color: #ffd700;
+}
+
+.music-toggle-btn:active {
+    transform: scale(0.95);
+}
+
 /* Прямоугольная карточка */
 .game-card {
     background: linear-gradient(145deg, #f5ecd7 0%, #e0d0b0 100%);
@@ -43,7 +76,7 @@ body {
     position: relative;
 }
 
-/* Затемнение внизу карточки (на всю ширину) */
+/* Затемнение внизу карточки */
 .game-card::after {
     content: "";
     position: absolute;
@@ -139,6 +172,7 @@ body {
     align-items: center;
     justify-content: center;
     margin: 0 auto 10px;
+    position: relative;
 }
 
 .item-circle img {
@@ -147,7 +181,7 @@ body {
     object-fit: contain;
 }
 
-/* Стиль для пустого кружка (нет оружия/эффекта) */
+/* Стиль для пустого кружка */
 .item-circle.empty {
     background: #2a1a0a;
     border-color: #886644;
@@ -203,7 +237,6 @@ body {
     font-size: 1.1rem;
 }
 
-/* Округлённый переключатель */
 .toggle-switch {
     position: relative;
     display: inline-block;
@@ -256,7 +289,6 @@ input:checked + .toggle-slider:before {
     border-left: 8px solid #ff8844;
     padding: 15px 20px;
     text-align: center;
-    border-radius: 0;
 }
 
 .challenge-text {
@@ -292,7 +324,6 @@ button {
     background: #ffd700;
     box-shadow: 0 6px 0 #aa6600;
     color: #3a1a00;
-    border-radius: 0;
 }
 
 .spin-btn:active {
@@ -304,7 +335,6 @@ button {
     background: #2266aa;
     box-shadow: 0 6px 0 #114477;
     color: white;
-    border-radius: 0;
 }
 
 .prove-btn:active {
@@ -336,35 +366,162 @@ button {
     animation: flicker 0.08s infinite;
 }
 
-/* Кнопка управления музыкой */
-.music-control {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 1000;
+/* ============================================ */
+/* АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ (уменьшение) */
+/* ============================================ */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+    
+    .page-wrapper {
+        max-width: 100%;
+    }
+    
+    .logo img {
+        max-width: 220px;
+    }
+    
+    .music-control {
+        top: 10px;
+        right: 10px;
+    }
+    
+    .music-toggle-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+    
+    .game-card {
+        padding: 20px 15px 30px;
+    }
+    
+    .game-card h1 {
+        font-size: 2rem;
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+    }
+    
+    .boss-circle {
+        width: 180px;
+        height: 180px;
+        border-width: 4px;
+        box-shadow: 0 0 0 5px #b5651e, 0 8px 15px black;
+    }
+    
+    .section-label {
+        padding: 5px 18px;
+        font-size: 0.9rem;
+    }
+    
+    .items-section {
+        gap: 15px;
+        padding: 15px 10px;
+        margin-bottom: 25px;
+    }
+    
+    .item-wrapper {
+        width: 80px;
+    }
+    
+    .item-circle {
+        width: 75px;
+        height: 75px;
+        border-width: 4px;
+    }
+    
+    .empty-placeholder {
+        font-size: 1.8rem;
+    }
+    
+    .item-label {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+    }
+    
+    .challenge-area {
+        padding: 12px 15px;
+        margin: 5px 0 20px;
+    }
+    
+    .challenge-toggle {
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    
+    .toggle-label {
+        font-size: 0.9rem;
+    }
+    
+    .toggle-switch {
+        width: 55px;
+        height: 28px;
+    }
+    
+    .toggle-slider:before {
+        height: 22px;
+        width: 22px;
+    }
+    
+    input:checked + .toggle-slider:before {
+        transform: translateX(25px);
+    }
+    
+    .challenge-box {
+        padding: 10px 15px;
+    }
+    
+    .challenge-text {
+        font-size: 0.85rem;
+    }
+    
+    .buttons {
+        gap: 15px;
+    }
+    
+    button {
+        padding: 10px 22px;
+        font-size: 1rem;
+    }
+    
+    .message {
+        margin-top: 20px;
+        font-size: 0.85rem;
+        padding: 10px;
+    }
 }
 
-.music-toggle-btn {
-    background: #3a2010;
-    border: 2px solid #ffcc66;
-    border-radius: 50%;
-    width: 48px;
-    height: 48px;
-    cursor: pointer;
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-}
-
-.music-toggle-btn:hover {
-    transform: scale(1.05);
-    background: #5a3a20;
-    border-color: #ffd700;
-}
-
-.music-toggle-btn:active {
-    transform: scale(0.95);
+/* Для очень маленьких телефонов */
+@media (max-width: 450px) {
+    .items-section {
+        gap: 10px;
+    }
+    
+    .item-wrapper {
+        width: 70px;
+    }
+    
+    .item-circle {
+        width: 65px;
+        height: 65px;
+    }
+    
+    .empty-placeholder {
+        font-size: 1.5rem;
+    }
+    
+    .item-label {
+        font-size: 0.65rem;
+    }
+    
+    .boss-circle {
+        width: 150px;
+        height: 150px;
+    }
+    
+    button {
+        padding: 8px 18px;
+        font-size: 0.9rem;
+    }
 }
