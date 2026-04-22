@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Cuphead Challenge — Рандомный билд</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Логотип сверху -->
+        <div class="logo">
+            <img src="assets/logo.png" alt="Cuphead Logo" onerror="this.src='https://via.placeholder.com/350x120?text=CUPHEAD'">
+        </div>
+
+        <!-- Прямоугольная карточка -->
+        <div class="game-card">
+            <h1>CHALLENGE</h1>
+            
+            <!-- Большой круг — босс -->
+            <div class="boss-section">
+                <div class="boss-circle" id="bossCircle">
+                    <img id="bossImg" src="assets/bosses/1.jpg" alt="Босс">
+                </div>
+                <span class="section-label">БОСС</span>
+            </div>
+
+            <!-- Ряд маленьких кругов -->
+            <div class="items-section">
+                <div class="item-wrapper">
+                    <div class="item-circle" id="weapon1Circle">
+                        <img id="weapon1Img" src="assets/weapons/1.webp" alt="Оружие 1">
+                    </div>
+                    <span class="item-label">ОРУЖИЕ 1</span>
+                </div>
+                <div class="item-wrapper">
+                    <div class="item-circle" id="weapon2Circle">
+                        <img id="weapon2Img" src="assets/weapons/2.webp" alt="Оружие 2">
+                    </div>
+                    <span class="item-label">ОРУЖИЕ 2</span>
+                </div>
+                <div class="item-wrapper">
+                    <div class="item-circle" id="charmCircle">
+                        <img id="charmImg" src="assets/charms/2.webp" alt="Усиление">
+                    </div>
+                    <span class="item-label">УСИЛЕНИЕ</span>
+                </div>
+                <div class="item-wrapper">
+                    <div class="item-circle" id="superCircle">
+                        <img id="superImg" src="assets/supers/1.webp" alt="Эффект">
+                    </div>
+                    <span class="item-label">ЭФФЕКТ</span>
+                </div>
+            </div>
+
+            <!-- Усложнение -->
+            <div class="challenge-area">
+                <div class="challenge-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="challengeToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">УСЛОЖНЕНИЕ</span>
+                </div>
+                <div class="challenge-box" id="challengeBox">
+                    <span class="challenge-text" id="challengeText">Нажми КРУТИТЬ!</span>
+                </div>
+            </div>
+
+            <!-- Кнопки -->
+            <div class="buttons">
+                <button id="spinBtn" class="spin-btn">КРУТИТЬ!</button>
+                <button id="proveBtn" class="prove-btn">ДОКАЗАТЬ</button>
+            </div>
+
+            <div id="messageArea" class="message"></div>
+        </div>
+    </div>
+
+            <!-- Аудио элементы -->
+    <audio id="bgMusic" loop preload="auto" autoplay>
+        <source src="assets/music/background.mp3" type="audio/mpeg">
+        <source src="assets/music/background.ogg" type="audio/ogg">
+    </audio>
+    <audio id="resultMusic" preload="auto">
+        <source src="assets/music/result.mp3" type="audio/mpeg">
+        <source src="assets/music/result.ogg" type="audio/ogg">
+    </audio>
+
+        <!-- Кнопка управления музыкой -->
+        <div class="music-control" id="musicControl">
+            <button id="musicToggleBtn" class="music-toggle-btn">
+                <span id="musicIcon">🔊</span>
+            </button>
+        </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

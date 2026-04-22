@@ -1,0 +1,370 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    background: #f5c518;
+    background: radial-gradient(ellipse at center, #ffdd44 0%, #d4a000 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Courier New', 'Impact', monospace;
+    padding: 30px 20px;
+}
+
+.page-wrapper {
+    max-width: 800px;
+    width: 100%;
+}
+
+/* Логотип */
+.logo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.logo img {
+    max-width: 350px;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(6px 8px 0 rgba(0,0,0,0.3));
+}
+
+/* Прямоугольная карточка */
+.game-card {
+    background: linear-gradient(145deg, #f5ecd7 0%, #e0d0b0 100%);
+    padding: 35px 30px 45px;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.5), inset 0 1px 3px rgba(255,255,200,0.8);
+    border: 4px solid #b8956a;
+    position: relative;
+}
+
+/* Затемнение внизу карточки (на всю ширину) */
+.game-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 180px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(80, 50, 30, 0.25) 100%);
+    pointer-events: none;
+}
+
+.game-card h1 {
+    text-align: center;
+    color: #8b3a1a;
+    font-size: 3rem;
+    letter-spacing: 6px;
+    text-shadow: 4px 4px 0 #eebb55;
+    margin-bottom: 30px;
+    font-family: 'Impact', 'Segoe UI', monospace;
+    font-weight: normal;
+    position: relative;
+    z-index: 1;
+}
+
+/* Босс секция */
+.boss-section {
+    text-align: center;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.boss-circle {
+    width: 260px;
+    height: 260px;
+    background: #2a1a0a;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 6px solid #ffd700;
+    box-shadow: 0 0 0 8px #b5651e, 0 12px 25px black;
+    overflow: hidden;
+    background: #1a0e05;
+}
+
+.boss-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section-label {
+    font-weight: bold;
+    color: #5a2a0a;
+    background: #ffdd99;
+    padding: 8px 28px;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    display: inline-block;
+    border: 2px solid #b5651e;
+    font-family: 'Segoe UI', monospace;
+}
+
+/* Предметы */
+.items-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+    background: rgba(120, 80, 50, 0.15);
+    padding: 20px 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.item-wrapper {
+    text-align: center;
+    width: 115px;
+}
+
+.item-circle {
+    width: 110px;
+    height: 110px;
+    background: #1f140c;
+    border-radius: 50%;
+    border: 5px solid #ffcc44;
+    box-shadow: 0 0 0 5px #b5651e;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+}
+
+.item-circle img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+}
+
+/* Стиль для пустого кружка (нет оружия/эффекта) */
+.item-circle.empty {
+    background: #2a1a0a;
+    border-color: #886644;
+}
+
+.item-circle.empty img {
+    display: none;
+}
+
+.empty-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: #886644;
+    font-weight: bold;
+}
+
+.item-label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    background: #5a2a0a;
+    color: #ffdd99;
+    padding: 6px 12px;
+    display: inline-block;
+    font-family: 'Segoe UI', monospace;
+    letter-spacing: 1px;
+}
+
+/* Усложнение */
+.challenge-area {
+    background: rgba(100, 60, 30, 0.25);
+    padding: 15px 20px;
+    margin: 10px 0 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.challenge-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 15px;
+}
+
+.toggle-label {
+    color: #4a2a0a;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 1.1rem;
+}
+
+/* Округлённый переключатель */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 70px;
+    height: 34px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #8b5a3a;
+    transition: 0.3s;
+    border-radius: 34px;
+    border: 2px solid #ffcc66;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 2px;
+    background-color: #ffcc66;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: #cc3300;
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(34px);
+    background-color: #ffd700;
+}
+
+.challenge-box {
+    background: #3a2010;
+    border-left: 8px solid #ff8844;
+    padding: 15px 20px;
+    text-align: center;
+    border-radius: 0;
+}
+
+.challenge-text {
+    color: #ffcc88;
+    font-weight: bold;
+    font-size: 1.1rem;
+    font-family: 'Segoe UI', monospace;
+}
+
+/* Кнопки */
+.buttons {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+button {
+    border: none;
+    font-weight: bold;
+    padding: 14px 35px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    font-family: 'Segoe UI', monospace;
+    letter-spacing: 1px;
+    transition: 0.05s linear;
+}
+
+.spin-btn {
+    background: #ffd700;
+    box-shadow: 0 6px 0 #aa6600;
+    color: #3a1a00;
+    border-radius: 0;
+}
+
+.spin-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #aa6600;
+}
+
+.prove-btn {
+    background: #2266aa;
+    box-shadow: 0 6px 0 #114477;
+    color: white;
+    border-radius: 0;
+}
+
+.prove-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #114477;
+}
+
+.message {
+    margin-top: 25px;
+    font-size: 1rem;
+    background: #3a2010cc;
+    padding: 12px 15px;
+    color: #ffdd99;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Segoe UI', monospace;
+    position: relative;
+    z-index: 1;
+}
+
+/* Анимация смены картинок */
+@keyframes flicker {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.spinning {
+    animation: flicker 0.08s infinite;
+}
+
+/* Кнопка управления музыкой */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.music-toggle-btn {
+    background: #3a2010;
+    border: 2px solid #ffcc66;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.music-toggle-btn:hover {
+    transform: scale(1.05);
+    background: #5a3a20;
+    border-color: #ffd700;
+}
+
+.music-toggle-btn:active {
+    transform: scale(0.95);
+}
